@@ -1,5 +1,7 @@
 package co.edu.sena.adso.rutabahia.modelo;
  
+import java.math.BigDecimal;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -22,8 +24,8 @@ public class Tour {
     private Long id;
  
     @NotBlank(message = "Escriba el nombre del tour")
-    @Size(max = 80, message = "Máximo 80 caracteres")
-    @Column(nullable = false, length = 80)
+    @Size(max = 100, message = "Máximo 100 caracteres")
+    @Column(nullable = false, length = 100)
     private String nombre;
  
     @NotBlank(message = "Escriba el destino")
@@ -33,8 +35,8 @@ public class Tour {
  
     @NotNull(message = "Escriba el precio")
     @Min(value = 10000, message = "El precio mínimo es $10.000")
-    @Column(nullable = false)
-    private Integer precio;
+    @Column(nullable = false, precision = 10, scale = 2)
+    private BigDecimal precio;
  
     @NotNull(message = "Escriba el cupo")
     @Min(value = 1, message = "Mínimo 1 pasajero")
@@ -48,8 +50,8 @@ public class Tour {
     public void setNombre(String nombre) { this.nombre = nombre; }
     public String getDestino() { return destino; }
     public void setDestino(String destino) { this.destino = destino; }
-    public Integer getPrecio() { return precio; }
-    public void setPrecio(Integer precio) { this.precio = precio; }
+    public BigDecimal getPrecio() { return precio; }
+    public void setPrecio(BigDecimal precio) { this.precio = precio; }
     public Integer getCupo() { return cupo; }
     public void setCupo(Integer cupo) { this.cupo = cupo; }
 }

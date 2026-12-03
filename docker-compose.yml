@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: rutabahia
+      POSTGRES_USER: adso
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - datos:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U adso -d rutabahia"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+ 
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/rutabahia
+      DB_USER: adso
+      DB_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "8080:8080"
+ 
+volumes:
+  datos:

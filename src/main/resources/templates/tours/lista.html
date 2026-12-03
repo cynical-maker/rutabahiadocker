@@ -30,7 +30,7 @@
         <tr th:each="t : ${tours}">
           <td th:text="${t.nombre}">Atardecer</td>
           <td th:text="${t.destino}">Bahía</td>
-          <td class="text-end" th:text="${'$' + #numbers.formatInteger(t.precio, 1, 'POINT')}">$85.000</td>
+          <td class="text-end" th:text="${'$' + #numbers.formatDecimal(t.precio, 1, 'POINT', 2, 'COMMA')}">$85.000</td>
           <td class="text-end" th:text="${t.cupo}">30</td>
           <td class="text-end">
             <form th:action="@{/tours/{id}/eliminar(id=${t.id})}" method="post">
